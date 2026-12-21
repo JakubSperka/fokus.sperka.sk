@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fokus – Fotografická kalkulačka</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+  <strong><img class="logo" src="logo.svg" alt="">Fokus</strong>
+  <span class="tag">Fotografická kalkulačka</span>
+  <div class="brand"><small>Projekt</small><span>Jakub Šperka<em>Photography</em></span></div>
+  <button id="help" aria-label="Ako to funguje?"><i data-icon="help"></i>Ako to funguje?</button>
+</nav></header>
+<main>
+<form class="card" id="settings">
+  <div class="row"><h2><i data-icon="settings"></i>Nastavenia</h2><button type="reset"><i data-icon="reset"></i>Obnoviť</button></div>
+  <label for="sensor">Formát snímača</label>
+  <select id="sensor">
+    <option value="1">Full Frame (35 mm)</option><option value="1.5">APS-C (1,5×)</option><option value="1.6">APS-C Canon (1,6×)</option><option value="2">Micro 4/3 (2×)</option><option value="2.7">1″ (2,7×)</option>
+  </select>
+  <div id="sliders"></div>
+  <label for="motion">Pohyb objektu</label>
+  <select id="motion"><option value="0">Bez pohybu</option><option value="1.4">Chôdza (5 km/h)</option><option value="4.2">Beh (15 km/h)</option><option value="8.33">Cyklista (30 km/h)</option><option value="13.89">Auto (50 km/h)</option></select>
+  <label class="switch">Stabilizácia (3 EV)<input type="checkbox" id="steady"></label>
+</form>
+<section>
+  <article class="card">
+    <div class="scenes" role="group" aria-label="Výber scény">
+      <button data-scene="nature" aria-pressed="true"><i data-icon="mount"></i>Príroda</button>
+      <button data-scene="portrait" aria-pressed="false"><i data-icon="portrait"></i>Portrét</button>
+      <button data-scene="city" aria-pressed="false"><i data-icon="city"></i>Mesto</button>
+    </div>
+    <div id="scene">
+      <canvas></canvas>
+      <div class="hud"><span><b></b>Živý náhľad</span><button id="grid" aria-label="Mriežka tretín" aria-pressed="false"><i data-icon="grid"></i></button></div>
+      <div class="target"></div>
+      <div class="caption"><span id="lens"></span><span id="fill"></span></div>
+    </div>
+    <div class="exposure">
+      <div class="row"><h2><i data-icon="triangle"></i>Expozičný trojuholník</h2>
+        <select id="light" form="settings" aria-label="Svetelné podmienky">
+          <option value="15">Slnko · EV 15</option><option value="13">Zamračené · EV 13</option>
+          <option value="10" selected>Podvečer · EV 10</option><option value="7">Interiér · EV 7</option>
+          <option value="4">Noc · EV 4</option>
+        </select>
+      </div>
+      <div class="triangle">
+        <div id="aperture"></div>
+        <div><div class="row"><label for="shutter">Čas</label><select form="settings" id="shutter"></select></div>
+          <input type="range" id="shutterRange" aria-label="Čas uzávierky" form="settings">
+          <div class="row ends"><span>1/8000 s</span><span>30 s</span></div></div>
+        <div><div class="row"><label for="iso">ISO</label><select form="settings" id="iso"></select></div>
+          <input type="range" id="isoRange" aria-label="ISO" form="settings">
+          <div class="row ends"><span>50</span><span>102 400</span></div></div>
+      </div>
+      <div class="meter"><span>−3</span><div class="track"><b></b></div><span>+3</span>
+      <strong id="ev" aria-live="polite"></strong><button type="button" id="balance">Vyrovnať časom</button></div>
+    </div>
+    <div class="metrics" aria-live="polite">
+      <div><h3><i data-icon="focus"></i>Hĺbka ostrosti</h3><output id="depth"></output><small id="limits"></small></div>
+      <div><h3><i data-icon="time"></i>Odporúčaný čas</h3><output id="speed"></output><small id="reason"></small></div>
+      <div><h3><i data-icon="mount"></i>Hyperfokálna vzd.</h3><output id="hyper"></output><small>Ostrosť až do nekonečna</small></div>
+    </div>
+  </article>
+  <article class="card chart">
+    <div class="row"><h2>Rozsah ostrosti</h2><span class="key"><b></b>Ostrá oblasť</span></div>
+    <div class="scale"><div class="band"></div><div class="ticks"></div><div class="pin"></div></div>
+    <div class="row labels"><div>Blízka hranica<strong id="near"></strong></div><div>Zaostrené na<strong id="center"></strong></div><div>Vzdialená hranica<strong id="far"></strong></div></div>
+  </article>
+</section>
+</main>
+<dialog><div class="row"><h2>Ako to funguje?</h2><button id="close" aria-label="Zavrieť">×</button></div>
+<p>Portrét začína vo vzdialenosti 1,5 m a zameriava sa na tvár. Pri prepínaní si každá scéna pamätá svoju vzdialenosť. Ostatné nastavenia sú spoločné.</p>
+<p>Posuňte jazdce alebo zadajte čísla. Výška postavy znázorňuje podiel výšky záberu, ktorý objekt zaberá. Nad 100 % sa do záberu nezmestí. Scéna a rozostrenie pozadia sú ilustračné.</p>
+<p><b>Hĺbka ostrosti</b> je vzdialenosť medzi hranicami prijateľnej ostrosti. Výpočet používa model tenkej šošovky a priemer rozptylového krúžku 0,03 mm delený faktorom orezania. Mierka grafu sa prispôsobuje rozsahu.</p>
+<p><b>Hyperfokálna vzdialenosť</b> je najbližšia vzdialenosť zaostrenia, pri ktorej zostáva prijateľne ostré aj nekonečno.</p>
+<p><b>Expozičný trojuholník</b> spája clonu, čas uzávierky a citlivosť ISO. Dvojnásobný čas alebo ISO zosvetlí náhľad o 1 EV. Zvýšenie clonového čísla z f/2,8 na f/4 ho približne o 1 EV stmaví.</p>
+<p>Svetlo vyberáte samostatne pre simuláciu pri referenčnom ISO 100. Záporná odchýlka znamená podexponovanie, kladná preexponovanie. Jas je orientačný. Tlačidlo „Vyrovnať časom“ vyberie najbližší dostupný čas k 0 EV. Pri dlhom čase sa môže objekt rozmazať.</p>
+<p><b>Odporúčaný čas</b> je najdlhší odporúčaný čas. Použite ho alebo kratší. Pre fotenie z ruky počítame s prevrátenou hodnotou ekvivalentného ohniska v mm. Stabilizácia predĺži tento limit o 3 EV (8×).</p>
+<p>Pri pohybe naprieč záberom obmedzíme aj posun obrazu na jeden rozptylový krúžok. Stabilizácia pohyb objektu nezastaví. Výsledok zaokrúhľujeme ku kratšiemu času. Správna expozícia závisí aj od svetla a ISO.</p>
+</dialog>
+<script src="scene.js"></script><script src="app.js"></script>
+</body></html>
