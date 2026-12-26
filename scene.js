@@ -93,12 +93,22 @@ function landscape(w,h){
     shape(bg,'#404a47','M-12 -4Q-4 -4 0 0Q5 -6 13 -7Q5 -3 0 4Q-4 -1 -12 -4')
     bg.restore()
   }
-  const pixels=bg.getImageData(0,0,w,h)
+  // Paint a subtle grain without reading canvas pixels (blocked by some browsers).
+  const grain=document.createElement('canvas')
+  grain.width=grain.height=128
+  const g=grain.getContext('2d')
+  const pixels=g.createImageData(128,128)
   for(let i=0;i<pixels.data.length;i+=4){
-    const noise=(random()-.5)*12
-    for(let j=0;j<3;j++)pixels.data[i+j]+=noise
+    const value=random()<.5?0:255
+    pixels.data.fill(value,i,i+3)
+    pixels.data[i+3]=random()*9
   }
-  bg.putImageData(pixels,0,0)
+  g.putImageData(pixels,0,0)
+  bg.save()
+  bg.resetTransform()
+  bg.fillStyle=bg.createPattern(grain,'repeat')
+  bg.fillRect(0,0,w,h)
+  bg.restore()
 }
 function hiker(){
   const paint=(color,path)=>shape(ctx,color,path)

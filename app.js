@@ -159,5 +159,16 @@ $('form').onreset = ()=>requestAnimationFrame(()=>{
 })
 $('#help').onclick = ()=>$('dialog').showModal()
 $('#close').onclick = ()=>$('dialog').close()
-new ResizeObserver(update).observe($('#scene'))
-update()
+// Use the same render path for the first preview and scene buttons.
+selectScene(document.querySelector('[data-scene][aria-pressed="true"]')?.dataset.scene || 'nature')
+function refreshPreview(){
+  const view=$('#scene canvas')
+  if(view.clientWidth && view.clientHeight &&
+    (view.width!==view.clientWidth*2 || view.height!==view.clientHeight*2)) update()
+}
+if(typeof ResizeObserver==='function'){
+  new ResizeObserver(refreshPreview).observe($('#scene'))
+}else{
+  window.addEventListener('resize',refreshPreview)
+}
+window.addEventListener('pageshow',()=>requestAnimationFrame(update))
