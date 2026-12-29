@@ -230,13 +230,146 @@ function model(){
   p('#b96c51','M0 14L-1.6 18Q0 19 1.6 18L-.5 17.6Z')
   p('#a74343','M-3.5 20Q-1 19.5 0 20Q1 19.5 3.5 20Q0 24 -3.5 20Z')
 }
+
+function architecture(w,h){
+  background.width=w
+  background.height=h
+  bg.setTransform(w/1000,0,0,h/480,0,0)
+  bg.fillStyle=gradient(bg,0,350,'#609ac0','#cce3e1','#ffe4bd')
+  bg.fillRect(0,0,1000,480)
+  seed=738
+  for(let i=0;i<36;i++){
+    bg.fillStyle='#fffee84d'
+    bg.beginPath()
+    bg.ellipse(random()*1000,60+random()*150,15+random()*86,3+random()*8,-.05,0,7)
+    bg.fill()
+  }
+  function rect(x,y,width,height,color){
+    bg.fillStyle=color
+    bg.fillRect(x,y,width,height)
+  }
+  for(let x=0;x<1000;x+=65){
+    const y=225+random()*54
+    rect(x,y,66,170,['#ca8461','#f6d2a3','#e6a566'][Math.floor(random()*3)])
+    rect(x-3,y-6,70,8,'#94584c')
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)rect(x+12+j*29,y+14+i*36,13,22,'#745a56')
+  }
+  rect(0,349,1000,135,'#dcc1a7')
+  for(let i=0;i<8;i++)rect(0,350+i*i*3,1000,1.3,'#b49784')
+  for(const side of [-1,1]){
+    bg.save()
+    bg.translate(500,0)
+    bg.scale(side,1)
+    for(let i=0;i<6;i++){
+      const x=104*1.31**i,s=x/430
+      bg.save()
+      bg.translate(x,320)
+      bg.scale(s,s)
+      const lit=side<0
+      rect(0,-420,145,535,lit?'#f7ce98':'#b17f68')
+      rect(0,-423,145,24,'#784946')
+      rect(0,-407,145,9,lit?'#ffdfb1':'#d99a77')
+      rect(0,-210,145,10,'#915f4d')
+      rect(0,-215,145,9,'#ffdeaf')
+      shape(bg,'#493f46','M12 114V-87a54 54 0 0 1 108 0V114Z')
+      shape(bg,'#806052','M12 114V-87a54 54 0 0 1 85 -44Q36 -143 34 -76V114Z')
+      rect(38,-337,54,91,'#384a49')
+      rect(33,-342,64,7,'#fce0b1')
+      rect(27,-249,76,10,'#fce0b1')
+      for(let j=0;j<10;j++)rect(38,-333+8*j,54,2,'#536861')
+      rect(63,-336,4,91,'#a08668')
+      rect(-6,-86,24,202,lit?'#ffe6b7':'#dfa37d')
+      rect(-10,-94,32,12,'#f4cb9a')
+      rect(-10,97,32,22,'#d7a780')
+      bg.restore()
+    }
+    bg.restore()
+  }
+}
+function disk(x,y,r,color){
+  ctx.fillStyle=color
+  ctx.beginPath()
+  ctx.arc(x,y,r,0,Math.PI*2)
+  ctx.fill()
+}
+function ball(){
+  const shade=ctx.createRadialGradient(-39,53,10,0,100,103)
+  shade.addColorStop(0,'#fff')
+  shade.addColorStop(.7,'#e1e4e6')
+  shade.addColorStop(1,'#89969f')
+  disk(0,100,100,shade)
+  ctx.translate(0,100)
+  ctx.clip()
+  for(let i=0;i<5;i++){
+    ctx.rotate(2*Math.PI/5)
+    shape(ctx,'#1c2633','M-16 -23L0 -33 17 -23 0 2Z M-1 -30H1V-65H-1Z M0 -62L-27 -77 -20 -99 16 -102 28 -78Z M27 -79L68 -67 68 -64 25 -77Z')
+  }
+}
+function bird(){
+  const p=(c,d)=>shape(ctx,c,d)
+  p('#362d2b','M-15 148L-23 194 -43 200H-16L-9 148ZM18 146L28 194 12 199H40L24 144Z')
+  p('#344660','M-41 95L-138 155 -132 164 -18 144Z')
+  p('#527799','M-101 127Q-54 93 -27 37Q-8 -20 48 11Q84 36 61 74Q83 190 -35 150Z')
+  p('#f5b04c','M54 51Q88 83 48 140Q0 184 -50 134Q25 123 16 70Z')
+  p('#fff4ce','M-3 52Q6 17 58 32L62 47Q31 54 13 83Z')
+  p('#253341','M-20 27L60 32 92 43 57 47 28 40Z')
+  p('#38516b','M18 86Q-13 62 -87 133Q-12 155 18 86Z')
+  p('#a4cfea','M-58 123L-7 91 -14 103Z')
+  disk(36,35,8,'#101722')
+  disk(39,32,2.4,'white')
+}
+function car(){
+  const p=(c,d)=>shape(ctx,c,d)
+  p('#142229','M-253 142H248V172H-253Z')
+  p('#d64628','M-265 156L-253 61 -160 48 -69 1H80L161 66Q263 70 274 116L271 162H-263Z')
+  p('#fb7841','M-254 82L161 66Q266 70 273 120L-260 108Z')
+  p('#233444','M-137 54L-64 9H-10V57ZM0 9H75L143 62 0 57Z')
+  p('#6490a2','M-120 51L-61 13 -24 13 -88 52ZM10 13H64L127 57Z')
+  p('#fff6c1','M211 83L257 92 267 111 226 106Z')
+  p('#7d2c2d','M-255 77H-219L-234 99H-259Z')
+  for(const x of [-172,172]){
+    disk(x,151,49,'#19212b')
+    disk(x,151,31,'#b4bcc4')
+    disk(x,151,24,'#465461')
+    disk(x,151,9,'#d2dbe3')
+  }
+}
+function tree(){
+  shape(ctx,'#634337','M-12 200L-5 119 -39 78 -5 102 0 55 7 110 43 68 8 128 13 200Z')
+  seed=122
+  for(let i=0;i<55;i++){
+    const angle=i*2.4,r=55*Math.sqrt(random())
+    const x=Math.cos(angle)*r*1.35,y=69+Math.sin(angle)*r
+    disk(x,y,Math.min(y,18+random()*16),['#244e3b','#3e7041','#649044','#91ac4e'][Math.max(0,Math.min(3,Math.floor(1.7-(x+y-69)/39+random())))])
+  }
+  disk(0,17,17,'#839c42')
+}
+function tower(){
+  const p=(c,d)=>shape(ctx,c,d)
+  p('#be7444','M-36 200L-30 47H30L36 200Z')
+  p('#efb86d','M-36 200L-30 47H15L20 200Z')
+  p('#234650','M-37 52L0 0 37 52Z')
+  p('#408085','M-37 52L0 0 16 52Z')
+  for(const y of [51,110,184]){
+    ctx.fillStyle='#ffe2a1'
+    ctx.fillRect(-37,y,74,5)
+  }
+  disk(-7,82,21,'#513834')
+  disk(-7,82,18,'#fff1c8')
+  p('#283137','M-8 83V67H-6V81L5 87 4 89Z')
+  for(const x of [-19,0,23]){
+    ctx.fillStyle='#4b3935'
+    ctx.fillRect(x-4,134,8,35)
+    disk(x,134,4,'#4b3935')
+  }
+}
 let cachedScene
-function draw(ratio,blur,grid,scene){
+function draw(ratio,blur,grid,scene,subject){
 
   const w=Math.round(canvas.clientWidth*2),h=Math.round(canvas.clientHeight*2)
   if(!w||!h)return
   if(background.width!==w||background.height!==h||cachedScene!==scene){
-    const render={nature:landscape,portrait:studio,city}[scene]
+    const render={nature:landscape,portrait:studio,architecture,city}[scene]
     render(w,h)
     cachedScene=scene
   }
@@ -253,19 +386,20 @@ function draw(ratio,blur,grid,scene){
   shape(ctx,'#56534a','M-166 41L-64 4 -14 -3 30 0 60 10 -16 6 -51 17 -71 15Z')
   shape(ctx,'#353b38','M-152 53L-50 17 -25 13 41 14 -33 23 -65 41ZM22 7L97 15 160 44 77 29Z')
   }else{
-    ctx.fillStyle=scene==='city'?'#19202e':'#334439'
+    ctx.fillStyle=scene==='architecture'?'#d0b498':scene==='city'?'#19202e':'#334439'
     ctx.fillRect(-500,0,1000,300)
   }
   ctx.restore()
   ctx.save()
-  const offset=scene==='portrait'?Math.max(0,Math.min(.43*ratio,.5*ratio-.41)):0
+  const face=scene==='portrait' && subject==='person'
+  const offset=face?Math.max(0,Math.min(.43*ratio,.5*ratio-.41)):0
   const eyePosition=.5+offset-.43*ratio
-  document.querySelector('.target').style.top=scene==='portrait'?Math.max(.15,eyePosition)*100+'%':'50%'
+  document.querySelector('.target').style.top=face?Math.max(.15,eyePosition)*100+'%':'50%'
   ctx.translate(w/2,h*(.5+offset))
   ctx.scale(ratio*h/200,ratio*h/200)
   ctx.translate(0,-100)
-  if(scene==='nature')hiker()
-  else model()
+  const renderSubject={person:scene==='nature'?hiker:model,bird,ball,car,tree,tower}[subject]
+  renderSubject()
   ctx.restore()
   canvas.parentElement.classList.toggle('show-grid',grid)
 }

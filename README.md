@@ -4,7 +4,7 @@
 
 Fokus je slovenská webová aplikácia na plánovanie záberov. Pomôže ti zistiť, aká časť scény zostane ostrá, či sa objekt zmestí do záberu a aký čas uzávierky zvoliť pri fotení z ruky alebo v pohybe.
 
-![Náhľad kalkulačky Fokus s horskou scénou a expozičným trojuholníkom](preview.png)
+![Náhľad kalkulačky Fokus s hodinovou vežou a expozičným trojuholníkom](preview.png)
 
 ## Spustenie
 
@@ -12,8 +12,8 @@ Stiahni a rozbaľ celý projekt. Otvor [index.html](index.html) v modernom prehl
 
 ## Prvý záber
 
-1. Vyber scénu **Príroda**, **Portrét** alebo **Mesto**. Každá si počas práce pamätá vlastnú vzdialenosť.
-2. Nastav formát snímača, ohniskovú vzdialenosť, vzdialenosť a výšku objektu.
+1. Vyber scénu **Príroda**, **Portrét**, **Mesto** alebo **Architektúra**. Každá si počas práce pamätá vlastnú vzdialenosť.
+2. Nastav snímač a vyber objekt (človek, vták, futbalová lopta, auto, strom alebo hodinová veža). Ohnisko môžeš nastaviť od 10 do 2 400 mm, vzdialenosť od 0,7 do 500 m a výšku od 0,01 do 25 m. Tlačidlom **Prispôsobiť vzdialenosť** upravíš vzdialenosť podľa veľkosti objektu, ohniska a snímača.
 3. Vyber pohyb objektu a podľa výbavy zapni stabilizáciu.
 4. V expozičnom trojuholníku nastav svetlo, clonu, čas a ISO. Tlačidlo **Vyrovnať časom** zvolí dostupný čas najbližší k odchýlke 0 EV.
 5. Porovnaj nastavený čas s odporúčaným časom pre ostrý záber. V grafe skontroluj blízku a vzdialenú hranicu ostrosti.
@@ -47,3 +47,4 @@ Nahraj rozbalené súbory do koreňového adresára repozitára tak, aby bol sú
 ## Licencia
 
 © 2026 Jakub Šperka. Projekt je dostupný pod [licenciou MIT](LICENSE).
+

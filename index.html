@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fokus – Fotografická kalkulačka</title>
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header><nav>
@@ -21,6 +21,15 @@
   <select id="sensor">
     <option value="1">Full Frame (35 mm)</option><option value="1.5">APS-C (1,5×)</option><option value="1.6">APS-C Canon (1,6×)</option><option value="2">Micro 4/3 (2×)</option><option value="2.7">1″ (2,7×)</option>
   </select>
+  <div class="row objectTitle"><label for="subject">Typ objektu</label><button type="button" id="fit">Prispôsobiť vzdialenosť</button></div>
+  <select id="subject">
+    <option value="person" data-height="1.8">Človek</option>
+    <option value="bird" data-height="0.16">Vták</option>
+    <option value="ball" data-height="0.22">Futbalová lopta</option>
+    <option value="car" data-height="1.5">Auto</option>
+    <option value="tree" data-height="8">Strom</option>
+    <option value="tower" data-height="20">Hodinová veža</option>
+  </select>
   <div id="sliders"></div>
   <label for="motion">Pohyb objektu</label>
   <select id="motion"><option value="0">Bez pohybu</option><option value="1.4">Chôdza (5 km/h)</option><option value="4.2">Beh (15 km/h)</option><option value="8.33">Cyklista (30 km/h)</option><option value="13.89">Auto (50 km/h)</option></select>
@@ -32,9 +41,10 @@
       <button data-scene="nature" aria-pressed="true"><i data-icon="mount"></i>Príroda</button>
       <button data-scene="portrait" aria-pressed="false"><i data-icon="portrait"></i>Portrét</button>
       <button data-scene="city" aria-pressed="false"><i data-icon="city"></i>Mesto</button>
+      <button data-scene="architecture" aria-pressed="false"><i data-icon="architecture"></i>Architektúra</button>
     </div>
     <div id="scene">
-      <canvas></canvas>
+      <canvas></canvas><div id="notice" role="status" hidden></div>
       <div class="hud"><span><b></b>Živý náhľad</span><button id="grid" aria-label="Mriežka tretín" aria-pressed="false"><i data-icon="grid"></i></button></div>
       <div class="target"></div>
       <div class="caption"><span id="lens"></span><span id="fill"></span></div>
@@ -74,7 +84,7 @@
 </main>
 <dialog><div class="row"><h2>Ako to funguje?</h2><button id="close" aria-label="Zavrieť">×</button></div>
 <p>Portrét začína vo vzdialenosti 1,5 m a zameriava sa na tvár. Pri prepínaní si každá scéna pamätá svoju vzdialenosť. Ostatné nastavenia sú spoločné.</p>
-<p>Posuňte jazdce alebo zadajte čísla. Výška postavy znázorňuje podiel výšky záberu, ktorý objekt zaberá. Nad 100 % sa do záberu nezmestí. Scéna a rozostrenie pozadia sú ilustračné.</p>
+<p>Posuňte jazdce alebo zadajte čísla. Výber objektu nastaví jeho orientačnú výšku, ktorú môžeš zmeniť. Tlačidlo „Prispôsobiť vzdialenosť“ sa pokúsi umiestniť objekt do záberu v rozsahu 0,7 až 500 m. Percento v náhľade vyjadruje podiel výšky záberu, ktorý objekt zaberá. Nad 100 % sa do záberu nezmestí. Scéna a rozostrenie pozadia sú ilustračné.</p>
 <p><b>Hĺbka ostrosti</b> je vzdialenosť medzi hranicami prijateľnej ostrosti. Výpočet používa model tenkej šošovky a priemer rozptylového krúžku 0,03 mm delený faktorom orezania. Mierka grafu sa prispôsobuje rozsahu.</p>
 <p><b>Hyperfokálna vzdialenosť</b> je najbližšia vzdialenosť zaostrenia, pri ktorej zostáva prijateľne ostré aj nekonečno.</p>
 <p><b>Expozičný trojuholník</b> spája clonu, čas uzávierky a citlivosť ISO. Dvojnásobný čas alebo ISO zosvetlí náhľad o 1 EV. Zvýšenie clonového čísla z f/2,8 na f/4 ho približne o 1 EV stmaví.</p>
@@ -82,5 +92,5 @@
 <p><b>Odporúčaný čas</b> je najdlhší odporúčaný čas. Použite ho alebo kratší. Pre fotenie z ruky počítame s prevrátenou hodnotou ekvivalentného ohniska v mm. Stabilizácia predĺži tento limit o 3 EV (8×).</p>
 <p>Pri pohybe naprieč záberom obmedzíme aj posun obrazu na jeden rozptylový krúžok. Stabilizácia pohyb objektu nezastaví. Výsledok zaokrúhľujeme ku kratšiemu času. Správna expozícia závisí aj od svetla a ISO.</p>
 </dialog>
-<script src="scene.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="scene.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>

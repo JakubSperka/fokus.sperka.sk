@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s)
 const icons = {
   triangle:'M12 3L2 20H22ZM7 12H17L12 20Z',
+  architecture:'M2 9L12 3 22 9H2ZM5 11V18M10 11V18M14 11V18M19 11V18M2 21H22',
   portrait:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-7 8-7t8 7Z',
   city:'M2 21h20M4 21V4h10v17M14 10h6v11M7 8h.5m3 0h.5M7 12h.5m3 0h.5M7 16h.5m3 0h.5',
   help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2 M12 17v.1',
@@ -17,10 +18,10 @@ const meters = n=>isFinite(n)?fmt(n)+' m':'∞'
 const values = {}
 const controls = []
 for(const [id,title,min,max,start,unit,step] of [
-  ['f','Ohnisková vzdialenosť',10,600,50,'mm',1],
+  ['f','Ohnisková vzdialenosť',10,2400,50,'mm',1],
   ['a','Clona',1,32,2.8,'f/',0.1],
-  ['d','Vzdialenosť objektu',0.7,100,6,'m',0.01],
-  ['h','Výška objektu',0.01,10,1.8,'m',0.01]
+  ['d','Vzdialenosť objektu',0.7,500,6,'m',0.01],
+  ['h','Výška objektu',0.01,25,1.8,'m',0.01]
 ]){
   const block = document.createElement('div')
   const label = n=>id==='a'?'f/'+fmt(n):fmt(n)+' '+unit
@@ -86,7 +87,7 @@ function expose(speed){
   $('.track b').style.left=(50+Math.max(-3,Math.min(3,stops))*50/3)+'%'
   // Approximate display gamma while keeping the viewfinder overlay readable.
   $('canvas').style.filter='brightness('+2**(delta/2.2)+')'
-  if(time>1/speed){
+  if(Number.isFinite(speed) && time>1/speed){
     $('#reason').textContent='Riziko rozmazania'
     $('#reason').classList.add('warn')
   }else $('#reason').classList.remove('warn')
@@ -100,10 +101,22 @@ function calculate({f,a,d,h},crop,motion,steady){
   const movement = motion*1000*magnification/c
   const limit = Math.max(shake,movement)
   const speed = speeds.find(x=>x>=limit) || Math.ceil(limit/1000)*1000
-  const sensorHeight = crop===2?13:24/crop
-  return {near,far,hyper:hyper/1000,speed,moving:movement>shake,ratio:h*1000*magnification/sensorHeight,blur:f*magnification/a/sensorHeight}
+  const frameHeight = sensorHeight(crop)
+  return {near,far,hyper:hyper/1000,speed,moving:movement>shake,ratio:h*1000*magnification/frameHeight,blur:f*magnification/a/frameHeight}
+}
+function sensorHeight(crop){
+  return crop===2?13:24/crop
 }
 function update(){
+  const invalid=values.d*1000<=values.f
+  $('#notice').hidden=!invalid
+  $('.scale').style.visibility=invalid?'hidden':'visible'
+  if(invalid){
+    $('#notice').textContent='Pri ohnisku '+values.f+' mm musí byť vzdialenosť väčšia ako '+fmt(values.f/1000,3)+' m.'
+    for(const id of ['depth','limits','speed','reason','hyper','near','far','center','lens','fill'])$('#'+id).textContent='—'
+    expose(Infinity)
+    return
+  }
   const {f,a,d} = values
   const {near,far,hyper,speed,moving,ratio,blur} = calculate(values,+$('#sensor').value,+$('#motion').value,$('#steady').checked)
   const depth = far-near
@@ -126,16 +139,27 @@ function update(){
   $('.pin').style.left = pos(d)
   $('#lens').textContent = f+' mm　·　f/'+fmt(a)+'　·　'+meters(d)
   $('#fill').textContent = (ratio<.005?'< 1':fmt(100*ratio,0))+' % výšky záberu'
-  draw(ratio,blur,$('#grid').getAttribute('aria-pressed')==='true',activeScene)
+  draw(ratio,blur,$('#grid').getAttribute('aria-pressed')==='true',activeScene,$('#subject').value)
 }
 for(const el of document.querySelectorAll('select,#steady')) el.onchange=update
+$('#subject').onchange=()=>{
+  $('#h').value=$('#subject').selectedOptions[0].dataset.height
+  $('#h').oninput()
+}
+$('#fit').onclick=()=>{
+  const {f,h}=values
+  const fraction=$('#subject').value==='car' ? .4 : .72
+  const distance=f/1000+f*h/(fraction*sensorHeight(+$('#sensor').value))
+  $('#d').value=Math.min(500,Math.max(.7,distance)).toFixed(2)
+  $('#d').oninput()
+}
 $('#grid').onclick = e=>{
   const btn = e.currentTarget
   btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')!=='true')
   update()
 }
 let activeScene='nature'
-const distances={nature:6,portrait:1.5,city:6}
+const distances={nature:6,portrait:1.5,city:6,architecture:7}
 function selectScene(name){
   activeScene=name
   for(const button of document.querySelectorAll('[data-scene]')){
@@ -152,7 +176,7 @@ for(const button of document.querySelectorAll('[data-scene]')){
 }
 $('form').onreset = ()=>requestAnimationFrame(()=>{
   controls.forEach(reset=>reset())
-  Object.assign(distances,{nature:6,portrait:1.5,city:6})
+  Object.assign(distances,{nature:6,portrait:1.5,city:6,architecture:7})
   selectScene('nature')
   $('#grid').setAttribute('aria-pressed','false')
   update()
